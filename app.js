@@ -139,6 +139,8 @@ async function loadFromFirestore(uid) {
     const doc = await db.collection('users').doc(uid).get();
     if (doc.exists) {
       const cloudStats = doc.data().stats || {};
+      cloudLearn = doc.data().learn || null;   // lesson progress, shown on the start page
+      if (!location.hash || location.hash === '#') renderHome();
       // Merge: take max of correct/attempts per key
       for (const [key, cloudStat] of Object.entries(cloudStats)) {
         const local  = stats[key] || { correct: 0, attempts: 0, lastSeen: 0 };
@@ -874,10 +876,39 @@ function renderMilestones() {
 }
 
 // Simple routing: #milestones and #difficult show the lists, anything else shows practice.
+// Views: '' = start page (choose Vocab or Learn), #vocab = practice, #milestones / #difficult = lists.
+// Start page: a short status line for each section.
+let cloudLearn = null;
+function renderHome() {
+  const learned = WORDS.filter(isWordLearned).length;
+  let due = 0;
+  for (const d of DECKS) due += countDue(d.id);
+  document.getElementById('home-vocab-stat').textContent = learned
+    ? `${learned.toLocaleString('en')} words learned · ${due} due · covers ${Math.round(examCoverage())}% of exam text`
+    : 'Start with the Verbs deck';
+  let learn = cloudLearn;
+  if (!learn) { try { learn = JSON.parse(localStorage.getItem('b1_learn')); } catch (_) {} }
+  const passed = learn && learn.lessons ? Object.values(learn.lessons).filter(l => l && l.passed).length : 0;
+  document.getElementById('home-learn-stat').textContent = passed
+    ? `${passed} of 21 lessons done · next: lesson ${Math.min(passed + 1, 21)}`
+    : 'Start with lesson 1';
+}
+
 function showView() {
   const hash      = location.hash;
+  const onHome    = hash === '' || hash === '#';
   const onList    = hash === '#milestones' || hash === '#difficult';
   const onDiff    = hash === '#difficult';
+  document.getElementById('home-view').classList.toggle('hidden', !onHome);
+  document.body.classList.toggle('at-home', onHome);
+  document.getElementById('app-tabs').classList.toggle('hidden', onHome);
+  document.getElementById('header-right').classList.toggle('invisible', onHome);
+  if (onHome) {
+    document.getElementById('practice-view').classList.add('hidden');
+    document.getElementById('milestones-view').classList.add('hidden');
+    renderHome();
+    return;
+  }
   document.getElementById('practice-view').classList.toggle('hidden', onList);
   document.getElementById('milestones-view').classList.toggle('hidden', !onList);
   document.getElementById('view-btn').textContent = onList ? 'Practice' : 'Milestones';
@@ -892,7 +923,7 @@ function showView() {
 
 document.getElementById('view-btn').addEventListener('click', () => {
   const onList = location.hash === '#milestones' || location.hash === '#difficult';
-  location.hash = onList ? '' : '#milestones';
+  location.hash = onList ? '#vocab' : '#milestones';
 });
 document.getElementById('tab-all').addEventListener('click', () => { location.hash = '#milestones'; });
 document.getElementById('tab-difficult').addEventListener('click', () => { location.hash = '#difficult'; });
@@ -914,7 +945,7 @@ document.getElementById('milestones-view').addEventListener('click', (e) => {
 document.getElementById('practise-difficult-btn').addEventListener('click', () => {
   difficultMode = true;
   difficultDone = new Set();
-  location.hash = '';
+  location.hash = '#vocab';
   nextCard();
 });
 
@@ -1097,7 +1128,7 @@ document.getElementById('answer-input').addEventListener('keydown', (e) => {
 
 // After an answer, Enter goes to the next card (wherever the focus is).
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' || location.hash) return;
+  if (e.key !== 'Enter' || location.hash !== '#vocab') return;
   if (document.getElementById('result-phase').classList.contains('hidden')) return;
   if (document.activeElement && document.activeElement.id === 'next-btn') return;   // the button handles it
   e.preventDefault();

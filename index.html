@@ -7,14 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261127b">
+  <link rel="stylesheet" href="style.css?v=20261129b">
 </head>
 <body>
   <div class="app">
+    <nav class="app-tabs" id="app-tabs" aria-label="Sections">
+      <a href="/learn/">Learn</a>
+      <a href="/#vocab" class="on" aria-current="page">Vocab</a>
+    </nav>
     <header>
-      <h1>B1 Deutsch</h1>
-      <div class="header-right">
-        <a class="view-btn learn-link" href="/learn/">Learn</a>
+      <h1><a class="home-link" href="/" title="Start page">B1 Deutsch</a></h1>
+      <div class="header-right" id="header-right">
         <button class="view-btn" id="view-btn" type="button">Milestones</button>
         <div class="session-score" id="session-score">0 / 0 correct</div>
       </div>
@@ -34,6 +37,23 @@
       </form>
     </div>
     <div class="auth-message hidden" id="auth-message" role="alert"></div>
+
+    <!-- Start page: choose a section -->
+    <div id="home-view" class="hidden">
+      <p class="home-intro">Prepare for telc Deutsch B1. Choose a section:</p>
+      <a class="home-card" href="#vocab">
+        <span class="home-ic" style="background:#E3F5E8">&#x1F0CF;</span>
+        <span class="home-text"><b>Vocab</b><span>3,335 words in 9 decks, most frequent in the telc exam first.</span>
+        <em id="home-vocab-stat"></em></span>
+        <span class="home-go">&rsaquo;</span>
+      </a>
+      <a class="home-card" href="/learn/">
+        <span class="home-ic" style="background:#E7F3FF">&#x1F9ED;</span>
+        <span class="home-text"><b>Learn</b><span>21 grammar lessons from the basics to B1: learn a rule, then use it.</span>
+        <em id="home-learn-stat"></em></span>
+        <span class="home-go">&rsaquo;</span>
+      </a>
+    </div>
 
     <div id="practice-view">
     <div class="deck-bar" aria-label="Choose a deck"></div>
@@ -144,7 +164,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-  <script src="words.js?v=20261127b"></script>
-  <script src="app.js?v=20261127b"></script>
+  <script src="words.js?v=20261129b"></script>
+  <script src="app.js?v=20261129b"></script>
 </body>
 </html>
