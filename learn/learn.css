@@ -132,3 +132,9 @@ a { color: inherit; }
 .lv i { width: 18px; height: 5px; border-radius: 3px; background: #DAE0E8; }
 .lv .g { background: #34A853; }
 .mastered { color: #1E8E3E; }
+
+/* Learn | Vocab tabs at the top of both pages */
+.app-tabs { display: flex; gap: 4px; background: #E4E6EB; border-radius: 12px; padding: 4px; margin: 0 0 14px; }
+.app-tabs a { flex: 1; text-align: center; padding: 9px 0; border-radius: 9px; font-weight: 800; font-size: 15px; color: #65676B; text-decoration: none; }
+.app-tabs a:hover { color: #1C1E21; }
+.app-tabs a.on { background: #fff; color: #1877F2; box-shadow: 0 1px 2px rgba(0,0,0,.12); }

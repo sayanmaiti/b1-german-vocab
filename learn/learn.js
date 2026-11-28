@@ -304,7 +304,6 @@ function renderHome() {
   const cur = currentLesson();
   const allDone = done === LESSONS.length;
   const started = done > 0 || hardKeys('all').length > 0;
-  const due = vocabDue();
   view().innerHTML = `
     ${hardCardHtml() ? `<div style="margin-bottom:14px">${hardCardHtml()}</div>` : ''}
     <div class="tile">
@@ -315,12 +314,6 @@ function renderHome() {
       <div class="muted" style="margin:6px 0 2px">${done} of ${LESSONS.length} lessons done</div>
       <a class="btn" href="${allDone ? '#path' : '#lesson/' + cur.id}">${allDone ? 'See all lessons' : (started ? 'Continue' : 'Start') + ' lesson ' + cur.id}</a>
       <a class="btn ghost" href="#path">See all 21 lessons</a>
-    </div>
-    <div class="tile">
-      <div class="ic" style="background:#E3F5E8">\u{1F0CF}</div>
-      <h2>Words</h2>
-      <p>Your flashcards and milestones.</p>
-      <a class="btn ghost" href="/">${due ? 'Review ' + due + ' word' + (due === 1 ? '' : 's') : 'Open flashcards'}</a>
     </div>`;
 }
 
